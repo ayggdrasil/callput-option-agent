@@ -8,7 +8,7 @@ export const DEPLOYMENTS = {
     "siteUrl": "https://callput.app",
     "explorerUrl": "https://basescan.org",
     "rpcUrl": "https://mainnet.base.org",
-    "marketDataUrl": "https://app-data-base.s3.ap-southeast-1.amazonaws.com/market-data.json",
+    "marketDataUrl": "https://api.callput.app/snapshots/base/market-data.json",
     "contracts": {},
     "underlyings": {}
   },
@@ -19,7 +19,7 @@ export const DEPLOYMENTS = {
     "siteUrl": "https://app.callput.app/?chain=robinhoodchain",
     "explorerUrl": "https://robinhoodchain.blockscout.com",
     "rpcUrl": "https://rpc.mainnet.chain.robinhood.com",
-    "marketDataUrl": "https://app-data-robinhood.s3.ap-southeast-1.amazonaws.com/market-data.json",
+    "marketDataUrl": "https://api.callput.app/snapshots/robinhoodchain/market-data.json",
     "contracts": {
       "POSITION_MANAGER": "0x426a6b482893557E58cF38de635fEbB30Fd6a3C3",
       "SETTLE_MANAGER": "0xd328D581f3Fb1Ca86D28D573bA1f17409e5112EF",
@@ -158,7 +158,7 @@ export const DEPLOYMENTS = {
     "siteUrl": "https://app.callput.app/?chain=giwa",
     "explorerUrl": "https://sepolia-explorer.giwa.io",
     "rpcUrl": "https://sepolia-rpc.giwa.io",
-    "marketDataUrl": "https://app-data-giwa.s3.ap-southeast-1.amazonaws.com/market-data.json",
+    "marketDataUrl": "https://api.callput.app/snapshots/giwa/market-data.json",
     "contracts": {
       "POSITION_MANAGER": "0x8cB54E8df9146220a09cAa9a69fc4B303dD66E69",
       "SETTLE_MANAGER": "0x04bE0bb52BEb45476AD08b3816bd264e4c1A089C",

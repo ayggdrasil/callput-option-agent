@@ -19,12 +19,14 @@ test("unknown network is rejected before MCP processing", async () => {
 });
 
 test("each bound MCP advertises its actual network and discovery tool", async () => {
-  for (const network of ["base", "robinhood", "giwa"]) {
+  const expectedPaths = { base: "base", robinhood: "robinhoodchain", giwa: "giwa" } as const;
+  for (const network of ["base", "robinhood", "giwa"] as const) {
     const result = await rpc(network, "tools/call", { name: "callput_get_network_info", arguments: {} });
     assert.equal(result.status, 200);
     assert.equal(result.body.result?.isError, undefined);
     const data = result.body.result?.structuredContent;
     assert.equal(data?.network, network);
+    assert.equal(data.market_data_url, `https://api.callput.app/snapshots/${expectedPaths[network]}/market-data.json`);
     assert.ok(Number.isSafeInteger(data.chain_id));
     assert.equal(data.execution, "unsigned_only");
     assert.ok(data.contracts.position_manager);
@@ -62,7 +64,11 @@ test("concurrent market reads and cached reads never share another chain's feed"
     const read = (network: string, force: boolean) => config.withNetwork(network, () => getMarketSnapshot(force));
     const [base, robin, giwa] = await Promise.all([read("base", true), read("robinhood", true), read("giwa", true)]);
     assert.deepEqual([base.spot.ETH, robin.spot.ETH, giwa.spot.ETH], [100, 200, 300]);
-    assert.equal(new Set(requested).size, 3);
+    assert.deepEqual([...requested].sort(), [
+      "https://api.callput.app/snapshots/base/market-data.json",
+      "https://api.callput.app/snapshots/giwa/market-data.json",
+      "https://api.callput.app/snapshots/robinhoodchain/market-data.json"
+    ]);
     const cached = await read("base", false);
     assert.equal(cached.spot.ETH, 100);
     assert.equal(requested.length, 3);
