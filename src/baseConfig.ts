@@ -3,7 +3,7 @@ export const BASE_CONFIG = {
   TRACKING_RPC_URL: "https://mainnet.base.org",
   CHAIN_ID: 8453,
   EXECUTION_FEE_FALLBACK: 60_000_000_000_000n,
-  MARKET_DATA_URL: "https://app-data-base.s3.ap-southeast-1.amazonaws.com/market-data.json",
+  MARKET_DATA_URL: "https://api.callput.app/snapshots/base/market-data.json",
   CONTRACTS: {
     POSITION_MANAGER: "0x83B04701B227B045CBBAF921377137fF595a54af",
     SETTLE_MANAGER: "0x81A58c7F737a18a8964F62A2C165675C1819E77C",

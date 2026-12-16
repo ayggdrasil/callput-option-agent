@@ -42,3 +42,14 @@ The 2026-11-04 read-only production asset-catalog snapshot (13:25–13:26 UTC) r
 For the MCP source v0.7.0, `callput_get_network_info` publishes wallet-connection metadata. Each of the five write tools accepts optional `execution_route` (`direct_wallet` or `callput_account`): Base omission remains direct-wallet behavior, while GIWA and Robinhood require explicit `direct_wallet`. `callput_account` is rejected on all networks because this MCP has no CallPut session-relay executor. Read-only position APIs must use the actual position-holding address. Bankr REST behavior is unchanged and Base-only. This source-only documentation does not establish a hosted v0.7.0 release.
 
 Official references: [Privy email OTP](https://docs.privy.io/authentication/user-authentication/login-methods/email), [GIWA Sepolia connection](https://docs.giwa.io/giwa-chain/en/get-started/connect-to-giwa), [Robinhood Chain wallet connection](https://docs.robinhood.com/chain/add-network-to-wallet/).
+
+
+## Public snapshot migration — 2026-12-17
+
+Per the CallPut data migration notice, direct S3 snapshot links were scheduled to close on 2026-12-11 at 13:00 UTC. The MCP now targets the API-domain paths below with unchanged file names:
+
+- Base: `https://api.callput.app/snapshots/base/market-data.json`
+- Robinhood Chain: `https://api.callput.app/snapshots/robinhoodchain/market-data.json`
+- GIWA: `https://api.callput.app/snapshots/giwa/market-data.json`
+
+Node fetch automatically decodes HTTP gzip responses. The existing per-network market cache, freshness checks, timeouts and error handling are unchanged. Conditional ETag requests are optional; this migration does not introduce 304 handling or alter the current freshness policy. The partner API key and /v1/ endpoints are unchanged according to the notice. Before production rollout, verify HTTP 200, JSON parsing, current timestamps and read-only market responses independently for all three networks. The MCP does not consume the OLP dashboard snapshot.
