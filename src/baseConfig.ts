@@ -36,7 +36,11 @@ export const BASE_CONFIG = {
     OPTIONS_TOKEN_CRCL: "0x45a0d59e1af36f29c429394e10272a582553877d",
     OPTIONS_TOKEN_AMZN: "0xf89d1500cc8e1fe7c314e12475bc6c6acbf9792e",
     OPTIONS_TOKEN_MSFT: "0xdcd9bae81ae3f528476c7d6170172c8e98f8e5e1",
-    OPTIONS_TOKEN_PLTR: "0x11e66d4a97ab5709ba1d541d8d01bb5b733d1ec2"
+    OPTIONS_TOKEN_PLTR: "0x11e66d4a97ab5709ba1d541d8d01bb5b733d1ec2",
+    OPTIONS_TOKEN_HOOD: "0x6B904748Fb58D24500638570Cd7ACd520FBD31dc",
+    OPTIONS_TOKEN_SOXL: "0xa22D3145DD7E32BfE47F19C9aD5AA584Dfe612f5",
+    OPTIONS_TOKEN_KDEF: "0x73Ad6522a4f0eD2b92451688D87998a027ae4eC5",
+    OPTIONS_TOKEN_ANT: "0xaD2676528e53626D3114e2bC4F29B68d88A16AB4"
   },
   UNDERLYINGS: {
     BTC: { index: 1, decimals: 8, marketType: "CRYPTO", optionsToken: "0xc399D89bd99B7b68026703482bb6A2B9c69cE444" },
@@ -58,7 +62,11 @@ export const BASE_CONFIG = {
     CRCL: { index: 17, decimals: 18, marketType: "STOCK", optionsToken: "0x45a0d59e1af36f29c429394e10272a582553877d" },
     AMZN: { index: 18, decimals: 18, marketType: "STOCK", optionsToken: "0xf89d1500cc8e1fe7c314e12475bc6c6acbf9792e" },
     MSFT: { index: 19, decimals: 18, marketType: "STOCK", optionsToken: "0xdcd9bae81ae3f528476c7d6170172c8e98f8e5e1" },
-    PLTR: { index: 20, decimals: 18, marketType: "STOCK", optionsToken: "0x11e66d4a97ab5709ba1d541d8d01bb5b733d1ec2" }
+    PLTR: { index: 20, decimals: 18, marketType: "STOCK", optionsToken: "0x11e66d4a97ab5709ba1d541d8d01bb5b733d1ec2" },
+    HOOD: { index: 21, decimals: 18, marketType: "STOCK", optionsToken: "0x6B904748Fb58D24500638570Cd7ACd520FBD31dc" },
+    SOXL: { index: 22, decimals: 18, marketType: "STOCK", optionsToken: "0xa22D3145DD7E32BfE47F19C9aD5AA584Dfe612f5" },
+    KDEF: { index: 23, decimals: 18, marketType: "STOCK", optionsToken: "0x73Ad6522a4f0eD2b92451688D87998a027ae4eC5" },
+    ANT: { index: 24, decimals: 18, marketType: "STOCK", optionsToken: "0xaD2676528e53626D3114e2bC4F29B68d88A16AB4" }
   },
   ASSETS: {
     BTC: { index: 1, decimals: 8 },
@@ -81,6 +89,10 @@ export const BASE_CONFIG = {
     AMZN: { index: 18, decimals: 18 },
     MSFT: { index: 19, decimals: 18 },
     PLTR: { index: 20, decimals: 18 },
+    HOOD: { index: 21, decimals: 18 },
+    SOXL: { index: 22, decimals: 18 },
+    KDEF: { index: 23, decimals: 18 },
+    ANT: { index: 24, decimals: 18 },
     USDC: { decimals: 6 }
   }
 } as const;

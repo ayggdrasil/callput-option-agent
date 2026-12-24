@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { CONFIG } from "./config.js";
 import { formatExpiry, getMarketSnapshot, getOptionChains, normalizeAsset, scanSpreads } from "./core.js";
 
-const symbols = ["SNDK", "DRAM", "META", "GOOGL", "AAPL", "CRCL", "AMZN", "MSFT", "PLTR"];
+const symbols = ["SNDK", "DRAM", "META", "GOOGL", "AAPL", "CRCL", "AMZN", "MSFT", "PLTR", "HOOD", "SOXL", "KDEF", "ANT"];
 const expiry = Math.floor(Date.now() / 1000) + 14 * 86400;
 const expiryCode = formatExpiry(expiry);
 const market: Record<string, unknown> = {};
@@ -46,7 +46,7 @@ try {
     assert.ok(scan.candidates.length > 0, `${symbol} must produce a read-only spread candidate`);
     assert.equal(scan.asset, symbol);
   }
-  console.log("All nine newly registered markets parse, expose chains and scan spreads.");
+  console.log("All newly registered markets parse, expose chains and scan spreads.");
 } finally {
   globalThis.fetch = originalFetch;
 }

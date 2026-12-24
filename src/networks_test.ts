@@ -92,7 +92,7 @@ test("network profiles have valid, distinct deployments and ignore Base RPC over
 
 test("REST assets are scoped but non-Base REST trade calls fail closed", async () => {
   const deps = { getMarketSnapshot: async () => ({ spot: { ETH: config.CONFIG.CHAIN_ID }, options: [] }) } as any;
-  for (const [network, chainId, count] of [["base", 8453, 20], ["robinhood", 4663, 20], ["giwa", 91342, 13]] as const) {
+  for (const [network, chainId, count] of [["base", 8453, 24], ["robinhood", 4663, 24], ["giwa", 91342, 13]] as const) {
     const response = await handleBankrApiRequest("assets", new Request(`https://mcp.callput.app/api/bankr/assets?network=${network}`), deps);
     const body = await response.json() as any;
     assert.equal(body.chain_id, chainId);
@@ -157,3 +157,15 @@ test("unsigned opens and approvals use the selected contracts; cross-chain paylo
 import { ethers } from "ethers";
 import { handleBankrApiRequest, validatePreparedTransaction } from "./bankrApi.js";
 import { executeSpread } from "./core.js";
+
+test("every network reads CallPut's published snapshot and registers its listed markets", () => {
+  const chains = { base: "base", robinhood: "robinhoodchain", giwa: "giwa" };
+  const indices: Record<string, number[]> = {};
+  for (const [network, chain] of Object.entries(chains)) {
+    const profile = config.getNetworkConfig(network, {});
+    assert.equal(profile.MARKET_DATA_URL, `https://api.callput.app/snapshots/${chain}/market-data.json`);
+    indices[network] = Object.values(profile.UNDERLYINGS).map((asset: any) => asset.index).sort((a, b) => a - b);
+  }
+  const range = (length: number) => Array.from({ length }, (_, i) => i + 1);
+  assert.deepEqual(indices, { base: range(24), robinhood: range(24), giwa: range(13) });
+});

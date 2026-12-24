@@ -1,6 +1,6 @@
 # Callput MCP
 
-## Existing Web3 wallet and account workflow — source v0.8.4
+## Existing Web3 wallet and account workflow — source v0.8.5
 
 The source registers 25 tools: 13 existing market/direct-wallet tools plus 12 account workflow tools. On Robinhood/GIWA, use `callput_account_resolve`, `callput_workflow_start`, then follow `next_actions` through owner login, account creation, direct deposit, bounded device Grant and sponsored order. Read `callput://account/workflow` and use the exact prepared requests with your external owner and device signers. No browser page is required. Never pass owner/device private keys. Storage availability and scope are explicit in `callput_get_network_info.account_workflow`; missing encrypted persistent storage blocks execution.
 
@@ -19,7 +19,7 @@ Verify the live version with MCP initialization. The Account workflow supports R
 - Robinhood Chain mainnet, chain ID 4663: `https://mcp.callput.app/api/mcp?network=robinhood` or local `CALLPUT_NETWORK=robinhood`.
 - GIWA Sepolia testnet, chain ID 91342: `https://mcp.callput.app/api/mcp?network=giwa` or local `CALLPUT_NETWORK=giwa`.
 
-Base and Robinhood Chain have 20 configured underlyings: BTC, ETH, TSLA, QQQ, SPY, EWY, NVDA, COIN, SPCX, MU, SKHY, SNDK, DRAM, META, GOOGL, AAPL, CRCL, AMZN, MSFT, PLTR. GIWA has 13 configured underlyings: BTC, ETH, TSLA, QQQ, SPY, EWY, NVDA, COIN, SPCX, MU, SKHY, SNDK, DRAM. Collateral and settlement use USDC on Base, USDG (Global Dollar) on Robinhood Chain, and test USDC on GIWA Sepolia; all three collateral tokens use 6 decimals. These collateral tokens are not option underlyings.
+Base and Robinhood Chain have 24 configured underlyings: BTC, ETH, TSLA, QQQ, SPY, EWY, NVDA, COIN, SPCX, MU, SKHY, SNDK, DRAM, META, GOOGL, AAPL, CRCL, AMZN, MSFT, PLTR, HOOD, SOXL, KDEF, ANT. GIWA has 13 configured underlyings: BTC, ETH, TSLA, QQQ, SPY, EWY, NVDA, COIN, SPCX, MU, SKHY, SNDK, DRAM. Collateral and settlement use USDC on Base, USDG (Global Dollar) on Robinhood Chain, and test USDC on GIWA Sepolia; all three collateral tokens use 6 decimals. These collateral tokens are not option underlyings.
 
 A configured symbol does not guarantee a tradable spread. Always inspect current unexpired available option rows and validate the selected network and legs. The server fails closed on stale market data; quotes and new trade preparation remain paused until fresh data returns.
 

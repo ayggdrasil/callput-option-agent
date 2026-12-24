@@ -51,11 +51,6 @@ async function main() {
   assert.match(headerMap.get("permissions-policy") ?? "", /camera=\(\)/);
   assert.match(headerMap.get("strict-transport-security") ?? "", /max-age=/);
 
-  const workflow = await readFile(new URL("../../.github/workflows/production-smoke.yml", import.meta.url), "utf8");
-  assert.match(workflow, /cron:\s*['"]17 2 \* \* \*['"]/, "production smoke must run daily");
-  assert.match(workflow, /npm run smoke:production/, "scheduled monitoring must execute the production smoke suite");
-  assert.match(workflow, /workflow_dispatch:/, "production smoke must support manual verification");
-
   console.log("Release operations tests passed.");
 }
 

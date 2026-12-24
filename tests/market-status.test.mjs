@@ -90,3 +90,9 @@ test('feed failures preserve a safe stale-data explanation', async () => {
 
   await assert.rejects(load(base), /Market feed is stale.*paused/);
 });
+
+test('labels listed ETFs as ETFs', () => {
+  const value = payload();
+  value.assets = ['SOXL', 'KDEF', 'HOOD'].map(symbol => ({ symbol, market_type: 'STOCK', spot_price: 100, tradable_options: 2 }));
+  assert.deepEqual(normalizeMarketStatus(value, base, now).assets.map(x => x.type), ['etf', 'etf', 'stock']);
+});

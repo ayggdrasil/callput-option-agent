@@ -1,4 +1,5 @@
 // Verified against the deployed robin.callput.app and giwa.callput.app bundles on 2026-10-09.
+// HOOD, SOXL, KDEF and ANT were read from each chain's OptionsMarket on 2026-12-24.
 // Provenance and runtime verification: docs/network-deployments.md.
 export const DEPLOYMENTS = {
   "base": {
@@ -148,6 +149,30 @@ export const DEPLOYMENTS = {
         "decimals": 18,
         "marketType": "STOCK",
         "optionsToken": "0x3DbD73E6BE453E79D28968503bb88c6c5f7d12BA"
+      },
+      "HOOD": {
+        "index": 21,
+        "decimals": 18,
+        "marketType": "STOCK",
+        "optionsToken": "0x356c78cC82b70dBc78D3F91F837270707A80074b"
+      },
+      "SOXL": {
+        "index": 22,
+        "decimals": 18,
+        "marketType": "STOCK",
+        "optionsToken": "0x9edD0fd9AB1139932Cc67a1c0FA133A82449F89B"
+      },
+      "KDEF": {
+        "index": 23,
+        "decimals": 18,
+        "marketType": "STOCK",
+        "optionsToken": "0xE06D4622E2fdd2417785cF4B24739dCE34217702"
+      },
+      "ANT": {
+        "index": 24,
+        "decimals": 18,
+        "marketType": "STOCK",
+        "optionsToken": "0xB6EA67acFc228D6CdB8D3BaA4DAF7228FBc158bA"
       }
     }
   },

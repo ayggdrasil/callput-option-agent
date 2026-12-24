@@ -16,7 +16,7 @@ export function normalizeMarketStatus(payload, expectedNetwork, now = Date.now()
     symbols.add(asset.symbol);
     return {
       symbol: asset.symbol,
-      type: ["QQQ", "SPY", "EWY"].includes(asset.symbol) ? "etf" : asset.market_type.toLowerCase(),
+      type: ["QQQ", "SPY", "EWY", "SOXL", "KDEF"].includes(asset.symbol) ? "etf" : asset.market_type.toLowerCase(),
       count: asset.tradable_options,
       spot: Number.isFinite(asset.spot_price) && asset.spot_price > 0 ? asset.spot_price : null
     };

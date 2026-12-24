@@ -1,6 +1,6 @@
 # Callput Lite MCP + Skill
 
-## Existing Web3 wallet and account workflow — source v0.8.4
+## Existing Web3 wallet and account workflow — source v0.8.5
 
 The source registers 25 tools: 13 existing market/direct-wallet tools plus 12 account workflow tools. On Robinhood/GIWA, use `callput_account_resolve`, `callput_workflow_start`, then follow `next_actions` through owner login, account creation, direct deposit, bounded device Grant and sponsored order. Read `callput://account/workflow` and use the exact prepared requests with your external owner and device signers. No browser page is required. Never pass owner/device private keys. Storage availability and scope are explicit in `callput_get_network_info.account_workflow`; missing encrypted persistent storage blocks execution.
 
@@ -31,7 +31,7 @@ Keep the selected network with each quote, wallet, transaction and request key. 
 
 All three CallPut apps currently offer `email_otp` through Privy and `external_wallet` connections through wagmi. Email OTP connects a Privy embedded EVM owner wallet; external wallet rows connect directly, without Privy wallet login or a connect-time signature. Social login providers are not enabled. Email and Privy user IDs are not signing addresses. Base trading uses direct wallet custody. GIWA and Robinhood app modes are deposit-only and can use a separate CallPut Account contract for funds and positions.
 
-The owner wallet authorizes the distinct CallPut Account holding collateral and positions. Source v0.8.4 account workflows prepare and submit owner/device-authorized relay actions. The original unsigned tools still reject execution_route=callput_account; use callput_workflow_start instead. For portfolio/history, use the actual account holding the positions.
+The owner wallet authorizes the distinct CallPut Account holding collateral and positions. Source v0.8.5 account workflows prepare and submit owner/device-authorized relay actions. The original unsigned tools still reject execution_route=callput_account; use callput_workflow_start instead. For portfolio/history, use the actual account holding the positions.
 
 The MCP source accepts `execution_route="direct_wallet"` on write tools. Base may omit it for backward compatibility; GIWA and Robinhood require it explicitly. Direct-wallet preparation returns an unsigned transaction for the connected owner wallet to review and sign. It does not sign or broadcast. Inspect hosted initialization and runtime readiness; a source build does not establish a deployed version.
 
@@ -102,12 +102,11 @@ This package is designed for:
 - `bankr-app/` : Bankr manifest, frontend, scripts, install prompt, and QA
 - `api/` : Vercel Functions for remote MCP and Bankr endpoints
 - `api/health` : sanitized Base RPC and live market-feed production health
-- `.github/workflows/production-smoke.yml` : daily and manually triggered public production smoke checks
 
 ## Supported Underlyings
 - Crypto: `BTC`, `ETH`
-- Configured synthetic stock/ETF symbols: `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`
-- Deployed option-token contracts: `BTC`, `ETH`, `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`
+- Configured synthetic stock/ETF symbols: `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`, `HOOD`, `SOXL`, `KDEF`, `ANT`
+- Deployed option-token contracts: `BTC`, `ETH`, `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`, `HOOD`, `SOXL`, `KDEF`, `ANT`
 - Live tradability is determined by the market feed. If a symbol has no available contracts, `callput_scan_spreads` returns no candidates.
 - Stock options are synthetic on-chain options. They are not broker-listed options, shares, ETFs, or tokenized stock ownership.
 

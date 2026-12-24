@@ -18,7 +18,7 @@ Use exactly one GitHub source repo:
 
 ## Supported Underlyings
 
-Crypto: `BTC`, `ETH`. Configured synthetic stock/ETF symbols: `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`. Configured option-token contracts cover all 20 symbols; live tradability still depends on the market feed. `HYNIX` and `SK Hynix` inputs normalize to `SKHY` for compatibility. Stock options are synthetic on-chain options, not broker-listed options or tokenized shares.
+Crypto: `BTC`, `ETH`. Configured synthetic stock/ETF symbols: `TSLA`, `QQQ`, `SPY`, `EWY`, `NVDA`, `COIN`, `SPCX`, `MU`, `SKHY`, `SNDK`, `DRAM`, `META`, `GOOGL`, `AAPL`, `CRCL`, `AMZN`, `MSFT`, `PLTR`, `HOOD`, `SOXL`, `KDEF`, `ANT`. Configured option-token contracts cover all 24 symbols; live tradability still depends on the market feed. `HYNIX` and `SK Hynix` inputs normalize to `SKHY` for compatibility. Stock options are synthetic on-chain options, not broker-listed options or tokenized shares.
 
 ---
 
