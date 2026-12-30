@@ -43,6 +43,10 @@
       "continue": true
     },
     {
+      "src": "/(base|robinhood)/([a-z0-9]+)\\.md",
+      "dest": "/api/market-page.ts?network=$1&page=$2"
+    },
+    {
       "src": "/api/health",
       "dest": "/api/version.ts"
     },

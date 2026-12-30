@@ -45,6 +45,14 @@ The five MCP write tools accept `execution_route` values `direct_wallet` or `cal
 
 Observed public app bundles (2026-11-04): [Base](https://app.callput.app/assets/index-dc9b0e57.js), [GIWA](https://giwa.callput.app/assets/index-d5646322.js), [Robinhood](https://robin.callput.app/assets/index-74211fbb.js). See [Privy email OTP docs](https://docs.privy.io/authentication/user-authentication/login-methods/email), [GIWA network docs](https://docs.giwa.io/giwa-chain/en/get-started/connect-to-giwa), and [Robinhood wallet docs](https://docs.robinhood.com/chain/add-network-to-wallet/). No OTP login, wallet signature, or transaction was tested; hosted MCP v0.7.0 is not confirmed.
 
+## Live market pages (Markdown)
+
+Dated option prices that an agent can read without connecting to the MCP. Each market has its own page, linked from these two. Fetch again before each use.
+
+- [Markets on Base](https://mcp.callput.app/base/markets.md): every configured stock, ETF, BTC and ETH market with reference price, number of options quoted now and next expiry.
+- [Markets on Robinhood Chain](https://mcp.callput.app/robinhood/markets.md): the same for Robinhood Chain.
+- Example of one market: [Tesla options on Base](https://mcp.callput.app/base/tsla.md) lists call and put prices near the reference price for the next expiries.
+
 ## Sources
 
 - [Setup, market status and FAQs](https://mcp.callput.app/): Canonical public MCP guide.

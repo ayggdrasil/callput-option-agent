@@ -657,16 +657,16 @@ npm run verify:mcp</code></pre>
           <h2>Supported Markets</h2>
           <p>Configured synthetic stock, ETF, BTC, and ETH option markets vary by network. Availability below is read from the selected feed; a listed symbol is never a guarantee that a spread will execute.</p>
         </div>
-        <p><strong>Network coverage:</strong> Base and Robinhood Chain expose 20 configured markets; GIWA currently exposes 13. Always use the live response for the selected network as the source of truth.</p>
+        <p><strong>Network coverage:</strong> Base and Robinhood Chain expose 24 configured markets; GIWA currently exposes 13. Always use the live response for the selected network as the source of truth.</p>
         <p>These are synthetic onchain options. They do not confer shares, ETF ownership, dividends, voting rights, or physical delivery of the referenced asset. The selected network's collateral token (USDC on Base, USDG on Robinhood Chain, or test USDC on GIWA Sepolia) is not an option underlying.</p>
-        <p><a href="https://docs.callput.app/live-scope-and-markets">Product documentation</a> · <a href="/api/bankr/assets">Base market status</a> · <a href="/api/bankr/assets?network=robinhood">Robinhood market status</a> · <a href="/api/bankr/assets?network=giwa">GIWA market status</a> · <a href="/llms.txt">AI documentation index</a></p>
+        <p><a href="https://docs.callput.app/live-scope-and-markets">Product documentation</a> · <a href="/api/bankr/assets">Base market status</a> · <a href="/api/bankr/assets?network=robinhood">Robinhood market status</a> · <a href="/api/bankr/assets?network=giwa">GIWA market status</a> · <a href="/base/markets.md">Base option prices (Markdown)</a> · <a href="/robinhood/markets.md">Robinhood Chain option prices (Markdown)</a> · <a href="/llms.txt">AI documentation index</a></p>
         <div class="collateral-table-wrap">
           <table class="collateral-table">
             <caption>Network, collateral and wallet reference · checked 4 November 2026</caption>
             <thead><tr><th scope="col">Network</th><th scope="col">Chain ID</th><th scope="col">Environment</th><th scope="col">Configured markets</th><th scope="col">Collateral token</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Base</th><td>8453</td><td>Mainnet</td><td>20</td><td><a href="https://basescan.org/address/0x833589fCD6eDb6E08f4C7C32D4f71b54bdA02913" target="_blank" rel="noopener noreferrer">USDC · 6 decimals</a></td></tr>
-              <tr><th scope="row">Robinhood Chain</th><td>4663</td><td>Mainnet</td><td>20</td><td><a href="https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168" target="_blank" rel="noopener noreferrer">USDG · 6 decimals</a></td></tr>
+              <tr><th scope="row">Base</th><td>8453</td><td>Mainnet</td><td>24</td><td><a href="https://basescan.org/address/0x833589fCD6eDb6E08f4C7C32D4f71b54bdA02913" target="_blank" rel="noopener noreferrer">USDC · 6 decimals</a></td></tr>
+              <tr><th scope="row">Robinhood Chain</th><td>4663</td><td>Mainnet</td><td>24</td><td><a href="https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168" target="_blank" rel="noopener noreferrer">USDG · 6 decimals</a></td></tr>
               <tr><th scope="row">GIWA Sepolia</th><td>91342</td><td>Testnet</td><td>13</td><td><a href="https://sepolia-explorer.giwa.io/address/0x79AD98fA252D64A9095f83cc6FaF4243E0d01d48" target="_blank" rel="noopener noreferrer">Test USDC · 6 decimals</a></td></tr>
             </tbody>
           </table>
