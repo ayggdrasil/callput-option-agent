@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ayggdrasil/callput",
+  "title": "CallPut",
+  "description": "Scan onchain stock, ETF, BTC and ETH options and prepare unsigned spread trades.",
+  "version": "0.8.5",
+  "websiteUrl": "https://mcp.callput.app/",
+  "repository": { "url": "https://github.com/ayggdrasil/callput-option-agent", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.callput.app/api/mcp" },
+    { "type": "streamable-http", "url": "https://mcp.callput.app/api/mcp?network=robinhood" }
+  ]
+}
